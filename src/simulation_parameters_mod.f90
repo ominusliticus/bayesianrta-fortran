@@ -133,6 +133,9 @@ module bjorken_simulation_parameters
       class(SimulationParameters), intent(inout) :: this
     end subroutine
 
+    ! @brief Given hydro variables, set the anisotropic variables
+    ! @param this class(SimulationParameters) the instance of this class
+    ! @param b_2dim logical flag that indicates whether to do a 2D root finding or not
     module subroutine set_anisotropic_variables_impl(this, b_2dim)
       class(SimulationParameters), intent(inout) :: this
       logical, intent(in) :: b_2dim
