@@ -32,6 +32,7 @@ module bjorken_gaus_quad
       real(dp) :: ans
     end function
 
+    ! One can use nested function declarations to integrate over a single variable
     ! module pure function integrand_2arg(x, y) result(ans)
     !   real(dp), intent(in) :: x, y
     !   real(dp), intent(in) :: ans
@@ -45,6 +46,8 @@ module bjorken_gaus_quad
   end interface
 
   interface
+    ! @brief This function integrates any function of one argument of double precision. inf = huge(10.0_dp)
+    ! 
     pure recursive module function gaus_quad_1arg(integrand, low_, high_, tolerance, max_depth) result(ans)
       real(dp) :: ans
       procedure(integrand_1arg), pointer :: integrand

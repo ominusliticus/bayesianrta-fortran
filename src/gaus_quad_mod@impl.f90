@@ -48,8 +48,8 @@ contains
     !        may accumulated for repeated floating point operations.
 
     ! Handle improper integrals
-    if (high >= huge(high) .or. -low >= huge(low)) then
-      if (high >= huge(high) .and. -low <= huge(low)) then
+    if (high == huge(high) .or. low == -huge(low)) then
+      if (high == huge(high) .and. low /= -huge(low)) then
         if (low == 0.0_dp) then 
           current_result = current_result + gaus_quad_1arg(integrand, 0.0_dp, 1.0_dp, tolerance, max_depth)
           current_result = current_result + gaus_quad_1arg(integrand, 1.0_dp, high, tolerance, max_depth)
@@ -60,7 +60,7 @@ contains
         end if
         low = 0
         improper = .true.
-      else if (high <= huge(high) .and. -low >= huge(low)) then
+      else if (high /= huge(high) .and. low == -huge(low)) then
         if (high == 0.0_dp) then
           current_result = current_result + gaus_quad_1arg(integrand, -1.0_dp, 0.0_dp, tolerance, max_depth)
           current_result = current_result + gaus_quad_1arg(integrand, low, -1.0_dp, tolerance, max_depth)
