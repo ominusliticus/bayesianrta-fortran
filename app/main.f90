@@ -43,8 +43,8 @@ program main
   z = gaus_quad_1arg(integrand=f_ptr, low_=0.0_dp, high_=huge(100.0_dp), tolerance=1.0e-6_dp, max_depth=2)
   print *, z, sqrt(pi) / 2.0_dp
 
-  y = huge(y)
-  x = huge(x)
-  print *, x, (y >= x), (x > y)
-
+  x = gaus_quad_1arg(integrand=f_ptr, low_=-huge(100.0_dp), high_=huge(100.0_dp), tolerance=1.0e-6_dp, max_depth=2)
+  print *, x, sqrt(pi)
+  
+  print *, -huge(10.0_dp)
 end program main

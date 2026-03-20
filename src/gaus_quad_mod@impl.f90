@@ -7,22 +7,22 @@ submodule (bjorken_gaus_quad) bjorken_gaus_quad_impl
   implicit none
 contains
   pure recursive module function gaus_quad_1arg(integrand, low_, high_, tolerance, max_depth) result(ans)
-    real(dp) :: ans
     procedure(integrand_1arg), pointer :: integrand
-    real(dp), intent(in) :: low_, high_
-    real(dp), intent(in) :: tolerance
-    integer, intent(in) :: max_depth
+    real(dp)                           :: ans
+    real(dp), intent(in)               :: low_, high_
+    real(dp), intent(in)               :: tolerance
+    integer, intent(in)                :: max_depth
 
     ! Variables for implementation
-    real(dp) :: low, high
-    real(dp) :: limit_1, limit_2
-    real(dp) :: current_interval_result, refined_interval_result
-    real(dp) :: current_result, refined_result
-    real(dp) :: yneg, ypos
+    real(dp)          :: low, high
+    real(dp)          :: limit_1, limit_2
+    real(dp)          :: current_interval_result, refined_interval_result
+    real(dp)          :: current_result, refined_result
+    real(dp)          :: yneg, ypos
     character(len=20) :: line
-    integer :: outer, inner
-    integer :: i
-    logical :: improper
+    integer           :: outer, inner
+    integer           :: i
+    logical           :: improper
 
     ! Variables for recursion
     real(dp) :: step_size
@@ -120,17 +120,17 @@ contains
   end function gaus_quad_1arg
 
   pure module function gaus_quad_1arg_aux(integrand, low, high, improper) result(ans)
-    real(dp) :: ans
     procedure(integrand_1arg), pointer :: integrand
-    real(dp), intent(in) :: low, high
-    logical, intent(in) :: improper
+    real(dp)                           :: ans
+    real(dp), intent(in)               :: low, high
+    logical, intent(in)                :: improper
 
 
     ! Variables for implementation
     real(dp) :: middle
     real(dp) :: interval1_result, interval2_result
     real(dp) :: yneg, ypos
-    integer :: i
+    integer  :: i
 
     middle = (high + low) / 2.0_dp
 

@@ -92,7 +92,7 @@ module bjorken_simulation_parameters
     ! @brief Instantiates object with parameters read from file
     ! @param filename string path to file containing configuration
     module function construct_from_file(filename) result(obj)
-      type(SimulationParameters) :: obj
+      type(SimulationParameters)   :: obj
       character(len=*), intent(in) :: filename
     end function construct_from_file
 
@@ -100,8 +100,8 @@ module bjorken_simulation_parameters
     ! @param arg_count integer number of arguments passed
     ! @param arg_values array_of_string the arguments passed to the command line
     module function construct_from_cmdln(arg_count, arg_values) result(obj)
-      type(SimulationParameters) :: obj
-      integer, intent(in) :: arg_count
+      type(SimulationParameters)                 :: obj
+      integer, intent(in)                        :: arg_count
       character(len=*), dimension(:), intent(in) :: arg_values
     end function construct_from_cmdln
   end interface SimulationParameters
@@ -113,16 +113,16 @@ module bjorken_simulation_parameters
     !
     module subroutine set_parameter_impl(this, var_name, var_value_str)
       class(SimulationParameters), intent(inout) :: this
-      character(len=*), intent(in) :: var_name
-      character(len=*), intent(in) :: var_value_str
+      character(len=*), intent(in)               :: var_name
+      character(len=*), intent(in)               :: var_value_str
     end subroutine
 
     module subroutine set_parameters_impl(this, tau_0, tau_f, e_0, pt_0, pl_0, mass, C, b_2dim)
       class(SimulationParameters), intent(inout) :: this
-      real(dp), intent(in) :: tau_0, tau_f
-      real(dp), intent(in) :: e_0, pt_0, pl_0
-      real(dp), intent(in) :: mass, C
-      logical, intent(in) :: b_2dim
+      real(dp), intent(in)                       :: tau_0, tau_f
+      real(dp), intent(in)                       :: e_0, pt_0, pl_0
+      real(dp), intent(in)                       :: mass, C
+      logical, intent(in)                        :: b_2dim
     end subroutine
 
     module subroutine set_initial_conditions_impl(this)
@@ -133,12 +133,9 @@ module bjorken_simulation_parameters
       class(SimulationParameters), intent(inout) :: this
     end subroutine
 
-    ! @brief Given hydro variables, set the anisotropic variables
-    ! @param this class(SimulationParameters) the instance of this class
-    ! @param b_2dim logical flag that indicates whether to do a 2D root finding or not
     module subroutine set_anisotropic_variables_impl(this, b_2dim)
       class(SimulationParameters), intent(inout) :: this
-      logical, intent(in) :: b_2dim
+      logical, intent(in)                        :: b_2dim
     end subroutine
   end interface
 
